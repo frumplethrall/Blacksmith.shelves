@@ -1,0 +1,53 @@
+name: Build & Publish Blacksmith Shelves Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+    tags:
+      - 'v*.*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-26
+    steps:
+      - name: Checkout Blacksmith.shelves
+        uses: actions/checkout@v4
+
+      - name: Download bs-source-audit from Blacksmith.forge
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/bs-source-audit \
+            https://raw.githubusercontent.com/frumplethrall/Blacksmith.forge/main/scripts/audit_masterlist.py
+          chmod +x /tmp/bs-source-audit
+
+      - name: Package, Audit & Stamp Shelves Release
+        run: |
+          make SOURCE_AUDIT=/tmp/bs-source-audit all audit release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER="$(python3 -c 'import json; print(json.load(open("blacksmith-source.json"))["version"])')"
+          TAG="v${VER}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              build/release/shelf_mono.zip \
+              build/release/shelf_steam.zip \
+              build/release/blacksmith-source.json \
+              --clobber
+          else
+            gh release create "$TAG" \
+              build/release/shelf_mono.zip \
+              build/release/shelf_steam.zip \
+              build/release/blacksmith-source.json \
+              --title "Blacksmith Shelves ${TAG}" \
+              --notes "Automated release for Blacksmith Official Shelves Catalog ${VER}."
+          fi

@@ -1,0 +1,45 @@
+{
+  "schema": "blacksmith.source.v1",
+  "kind": "shelf_catalog",
+  "id": "blacksmith-shelves",
+  "name": "Blacksmith Official Shelves Catalog",
+  "description": "Declarative runtime and storefront Shelf recipes installed on demand into Blacksmith App Support.",
+  "owner": "frumplethrall",
+  "repo": "frumplethrall/Blacksmith.shelves",
+  "homepage": "https://github.com/frumplethrall/Blacksmith.shelves",
+  "version": "1.0.0.0",
+  "items": [
+    {
+      "id": "shelf_mono",
+      "name": "Wine-Mono 11.3.0 (.NET Framework Runtime, x86/x64)",
+      "shelf_kind": "runtime",
+      "family": "dotnet",
+      "version": "11.3.0",
+      "assets": [
+        {
+          "role": "shelf",
+          "filename": "shelf_mono.zip",
+          "url": "https://github.com/frumplethrall/Blacksmith.shelves/releases/latest/download/shelf_mono.zip",
+          "sha256": "",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "id": "shelf_steam",
+      "name": "Steamworks Bridge (lsteamclient + steam.exe)",
+      "shelf_kind": "storefront",
+      "family": "steam",
+      "version": "1.0.0.0",
+      "assets": [
+        {
+          "role": "shelf",
+          "filename": "shelf_steam.zip",
+          "url": "https://github.com/frumplethrall/Blacksmith.shelves/releases/latest/download/shelf_steam.zip",
+          "sha256": "",
+          "bytes": 0
+        }
+      ]
+    }
+  ]
+}
