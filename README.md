@@ -29,17 +29,17 @@ flowchart LR
 
 ## Included Shelves
 
-| Shelf ID | Kind | Family | Version | What It Does |
-| :--- | :--- | :--- | :--- | :--- |
-| **`shelf_mono`** | `runtime` | `dotnet` | `11.3.0` | Configures the pure x86/x86_64 Wine-Mono `.NET` Framework runtime (`wine-mono-11.3.0-x86.msi`, SHA-256 verified) so C#/.NET games and launchers run cleanly under FEX-Emu without ARM64EC `x18` faults. Automatically yields if a per-prefix Microsoft `.NET` shelf (`family = dotnet`) is selected. |
-| **`shelf_steam`** | `storefront` | `steam` | `1.0.0.0` | Configures the Steamworks storefront bridge (`x86_64-windows` and `i386-windows` `lsteamclient.dll` + `steam.exe`) and enforces `requires_abi = guest_window` so Steam games wire cleanly to macOS Steam's native `steamclient.dylib`. |
+| Shelf | Kind | Family | Role |
+| :--- | :--- | :--- | :--- |
+| **`shelf_mono`** | Runtime | `dotnet` | Provisions a pure x86/x86_64 Wine-Mono `.NET` runtime inside the prefix for C#/.NET titles and launchers, automatically yielding if a per-prefix Microsoft `.NET` shelf is selected. |
+| **`shelf_steam`** | Storefront | `steam` | Configures the Steamworks storefront bridge so Steam titles communicate cleanly with macOS Steam's native client layer. |
 
 ---
 
-## Installing Shelves
+## Installation & Verification
 
-- **Recommended (1-Click):** Open **Blacksmith.app → `05 SHELVES`** and click **Install / Update**. Blacksmith downloads the release `.zip`, verifies its SHA-256 digest against `blacksmith-source.json`, and extracts it into `~/Library/Application Support/Blacksmith/Shelves/`.
-- **Manual / Developer Build:**
+- **Blacksmith App:** Install and update Shelves from the **Shelves** tab in [Blacksmith.app](https://github.com/frumplethrall/Blacksmith). Blacksmith verifies every archive against the release [`blacksmith-source.json`](blacksmith-source.json) SHA-256 digest before extracting to `~/Library/Application Support/Blacksmith/Shelves/`.
+- **Building from Source:**
   ```sh
   make audit release
   make install
@@ -47,11 +47,6 @@ flowchart LR
 
 ---
 
-## Repository Metadata & Verification
+## Licensing
 
-Every release publishes:
-- `shelf_mono.zip`
-- `shelf_steam.zip`
-- `blacksmith-source.json` (`schema: blacksmith.source.v1`, `kind: shelf_catalog`) stamped with exact SHA-256 checksums and byte sizes.
-
-Blacksmith validates every Shelf source repository via `bs-source-audit` and refuses any release whose manifest schema, `https://` release URLs, or SHA-256 digests do not match.
+- **Blacksmith Shelves (`frumplethrall/Blacksmith.shelves`):** [MIT License](LICENSE) — covers the declarative Shelf recipes and repository tooling. Upstream runtimes referenced by a Shelf are fetched directly from their official releases under their respective upstream licenses.
