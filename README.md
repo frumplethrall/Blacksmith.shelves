@@ -1,25 +1,28 @@
 # Blacksmith Shelves (`frumplethrall/Blacksmith.shelves`)
 
-**Shelves** are small, declarative `.conf` recipes that tell Blacksmith's pre-launch runner how to configure optional **framework runtimes** (like Wine-Mono for `.NET` games) and **storefront bridges** (like Steamworks `lsteamclient.dll`) inside a Windows game prefix—without bundling third-party binaries into Blacksmith or writing ad-hoc shell scripts.
+[![Latest Release](https://img.shields.io/github/v/release/frumplethrall/Blacksmith.shelves?display_name=tag&label=Release)](https://github.com/frumplethrall/Blacksmith.shelves/releases/latest)
 
-> **Shelves vs. Patrons:** A **Patron** (`<name>.patron`) is a compiled macOS plugin bundle (`MH_BUNDLE`) that talks directly to Blacksmith Forge (Vulkan, DXVK, VKD3D-Proton, D3D8, Display, GDI, Overlay, DLSS, FSR, XeSS). A **Shelf** (`shelf_*/shelf.conf`) is a lightweight declarative recipe read by Shopkeep Runner before a game launches to stage runtime frameworks, storefront hooks, registry entries, or ABI-checked environment rules.
+**Blacksmith Shelves** are declarative prefix recipes that configure optional framework runtimes and storefront bridges inside a Windows game prefix before launch—without bundling third-party binaries into Blacksmith or relying on ad-hoc shell scripts.
+
+- **Shelves vs. Patrons:** A **Patron** is a compiled macOS plugin bundle (`MH_BUNDLE`) that extends Blacksmith Forge at runtime (graphics APIs, display, overlays, upscalers). A **Shelf** (`shelf.conf`) is a lightweight declarative recipe evaluated by Blacksmith's pre-launch runner to provision frameworks, storefront hooks, registry state, and compatibility rules inside a prefix.
+- **License:** [MIT License](LICENSE)
 
 ---
 
-## How Shelves Work
+## How It Works
 
 ```mermaid
 flowchart LR
-    App["Blacksmith.app<br/>(05 SHELVES tab)"]
-    GH["GitHub Releases<br/>frumplethrall/Blacksmith.shelves"]
-    AppSup["~/Library/Application Support/<br/>Blacksmith/Shelves/"]
-    Runner["Shopkeep Runner<br/>(bs_shopkeep_shelf)"]
-    Prefix["Windows Game Prefix<br/>(Wine 11.23 + FEX-Emu)"]
+    App["Blacksmith.app\n(Shelves Manager)"]
+    GH["GitHub Releases\nfrumplethrall/Blacksmith.shelves"]
+    AppSup["~/Library/Application Support/\nBlacksmith/Shelves/"]
+    Runner["Shopkeep Runner\n(Pre-Launch Staging)"]
+    Prefix["Windows Game Prefix\n(Wine + FEX-Emu)"]
 
-    App -->|"1. Check blacksmith-source.json<br/>& download verified .zip"| GH
-    GH -->|"2. SHA-256 verify & unpack<br/>shelf_mono / shelf_steam"| AppSup
-    AppSup -->|"3. Load shelf.conf & check<br/>x86/x64/guest_window ABI"| Runner
-    Runner -->|"4. Stage framework / storefront<br/>hooks before game starts"| Prefix
+    App -->|"Verify manifest &\ndownload release"| GH
+    GH -->|"SHA-256 verify &\nextract recipes"| AppSup
+    AppSup -->|"Load shelf.conf &\nvalidate requirements"| Runner
+    Runner -->|"Stage runtime or\nstorefront hooks"| Prefix
 ```
 
 ---
